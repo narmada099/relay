@@ -1,0 +1,12 @@
+node_modules
+dist
+.relay
+.env
+.git
+scratch
+library-files
+shared
+.agents
+.aws
+.codex
+.env.*

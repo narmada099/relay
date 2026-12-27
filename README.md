@@ -1,0 +1,40 @@
+# Relay
+
+Relay is a developer workbench for inspecting AI agent runs. Start a single run or compare Claude Sonnet 4.6 and GPT-4.1 on the same tests. Every run records model action summaries, tool inputs and outputs, permission checks, approval decisions, and the final evaluation.
+
+## Run locally
+
+Requires Node.js 22 or Docker Compose.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Open **http://localhost:3000**. The local app uses an embedded PostgreSQL engine and persists its workspace in `.relay/postgres`. Use `npm run dev` for development, or point `DATABASE_URL` to an external PostgreSQL instance.
+
+```sh
+docker compose up --build
+```
+
+Compose runs the app and PostgreSQL 17. The database uses a named volume. The app listens on host port 3000 by default.
+
+## Connect live models
+
+Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` for the providers you want to run. Restart the server and choose **Live** when launching an evaluation. Live runs send case prompts and any returned fixture data to the selected providers.
+
+The sample suite contains illustrative results. New **Demo** runs use a deterministic local agent. Both are labeled in their run traces. The comparison batch selector scopes charts to a particular evaluation. Success rate uses completed runs and latency excludes time spent waiting for a reviewer. Costs are estimates based on usage reported by the live provider and the model rates in `shared.ts`.
+
+## Replay and approval
+
+Open a failed step to replay from its recorded state. Tool replays accept corrected JSON inputs and create a new trace linked to the original. The new run evaluates the current workspace policy and the original test case's tool scope. Approval applies only to one call. The approval queue preserves requests across restarts.
+
+The fixture tools can read case data or write an isolated artifact. Outbound network access from agent tools is disabled. The app is designed for a personal or private workspace. Set `RELAY_REVIEWER_KEY` to require a separate key for approval and policy changes.
+
+## Verify
+
+```sh
+npm run build
+npm test
+```
