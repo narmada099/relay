@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env server/index.ts --dev",
     "build": "tsc --noEmit && vite build",
     "start": "tsx --env-file-if-exists=.env server/index.ts",
-    "test": "tsx --test server/*.test.ts"
+    "test": "tsx --test server/*.test.ts",
+    "verify:demo": "node scripts/workspace-check.mjs verify",
+    "benchmark": "node scripts/workspace-check.mjs benchmark"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",

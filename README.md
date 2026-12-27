@@ -2,6 +2,12 @@
 
 Relay is a developer workbench for inspecting AI agent runs. Start a single run or compare Claude Sonnet 4.6 and GPT-4.1 on the same tests. Every run records model action summaries, tool inputs and outputs, permission checks, approval decisions, and the final evaluation.
 
+## Failure and replay demo
+
+![A failed fixture read, the replay dialog, and the successful linked run](docs/replay.gif)
+
+[Try the replay walkthrough](docs/replay.md) · [Architecture](docs/architecture.md) · [Measured demo results](docs/demo-results.md)
+
 ## Run locally
 
 Requires Node.js 22 or Docker Compose.
@@ -38,3 +44,20 @@ The fixture tools can read case data or write an isolated artifact. Outbound net
 npm run build
 npm test
 ```
+
+With Relay running in a fresh demo workspace, verify the HTTP workflow against the active database.
+
+```sh
+npm run verify:demo
+```
+
+CI runs this check against PostgreSQL 17 with a reviewer key. Set the same `RELAY_REVIEWER_KEY` in the client shell if the server requires it.
+
+## Measure a comparison
+
+```sh
+npm run benchmark
+npm run benchmark -- --live
+```
+
+The benchmark uses the same five read-only cases for both model labels and reports elapsed latency, success counts, estimated cost, and failure reasons. Demo execution measures the local engine and uses no provider APIs. Live execution requires both provider keys on the server and makes billable requests. Set `RELAY_BENCH_REPETITIONS` to change the sample size or `RELAY_URL` to select a local instance.
