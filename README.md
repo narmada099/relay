@@ -61,3 +61,5 @@ npm run benchmark -- --live
 ```
 
 The benchmark uses the same five read-only cases for both model labels and reports elapsed latency, success counts, estimated cost, and failure reasons. Demo execution measures the local engine and uses no provider APIs. Live execution requires both provider keys on the server and makes billable requests. Set `RELAY_BENCH_REPETITIONS` to change the sample size or `RELAY_URL` to select a local instance.
+
+To run the same live evaluation on GitHub, add `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` as repository Actions secrets and start **Relay live benchmark** from the Actions tab. The workflow runs on demand. Each repetition launches five cases per provider. It saves an aggregate report as a workflow artifact and job summary.
